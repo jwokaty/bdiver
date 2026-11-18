@@ -14,13 +14,15 @@ bdPredictionsDisable()
 }
 \value{
 \itemize{
-\item \code{bdSettings()}: a \code{list} with the \code{cache} and \code{predictions} settings.
+\item \code{bdSettings()}: a \code{list} with the \code{termsAccepted}, \code{cache}, and
+\code{predictions} settings.
 \item \code{bdPredictionsEnable()}, \code{bdPredictionsDisable()}: \code{NULL}, invisibly.
 }
 }
 \description{
-bdiver remembers two choices between R sessions: whether to cache
-downloads (see \link{bdCache}) and whether to include AI-predicted traits.
+bdiver remembers your choices between R sessions: whether you agreed to
+BacDive's terms of use (see \code{\link[=bdTerms]{bdTerms()}}), whether to cache downloads
+(see \link{bdCache}), and whether to include AI-predicted traits.
 \code{bdSettings()} shows them.
 }
 \details{

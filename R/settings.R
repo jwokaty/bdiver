@@ -50,8 +50,9 @@
 
 #' Settings: caching and AI-predicted traits
 #'
-#' bdiver remembers two choices between R sessions: whether to cache
-#' downloads (see [bdCache]) and whether to include AI-predicted traits.
+#' bdiver remembers your choices between R sessions: whether you agreed to
+#' BacDive's terms of use (see [bdTerms()]), whether to cache downloads
+#' (see [bdCache]), and whether to include AI-predicted traits.
 #' `bdSettings()` shows them.
 #'
 #' AI-predicted traits are values that BacDive predicts from genome
@@ -64,7 +65,8 @@
 #' `options(bdiver.predictions = TRUE)`.
 #'
 #' @return
-#' * `bdSettings()`: a `list` with the `cache` and `predictions` settings.
+#' * `bdSettings()`: a `list` with the `termsAccepted`, `cache`, and
+#'   `predictions` settings.
 #' * `bdPredictionsEnable()`, `bdPredictionsDisable()`: `NULL`, invisibly.
 #'
 #' @seealso [bdCache], [bdPredictionFields()]
@@ -83,6 +85,7 @@ NULL
 #' @export
 bdSettings <- function() {
     settings <- list(
+        termsAccepted = .bdTermsAccepted(),
         cache = .bdCacheChoice(),
         predictions = .bdUsePredictions()
     )
@@ -99,7 +102,10 @@ print.bdSettings <- function(x, ...) {
         "off"
     }
     predictions <- if (x[["predictions"]]) "included" else "not included"
+    terms <- if (isTRUE(x[["termsAccepted"]])) "agreed" else
+        "not agreed yet (see bdTerms())"
     cat("bdiver settings\n",
+        "    BacDive terms of use: ", terms, "\n",
         "    Cache downloads: ", cache, "\n",
         "    AI-predicted traits: ", predictions, "\n",
         sep = "")

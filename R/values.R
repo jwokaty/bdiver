@@ -61,8 +61,13 @@ bdValues <- function(record, path, predicted = FALSE) {
 #' Example BacDive record
 #'
 #' Returns the BacDive record of *Phaeobacter gallaeciensis* DSM 26640
-#' (BacDive ID 24493) shipped with the package, so that examples and tests
-#' work without network access. It was fetched with `predictions = TRUE`.
+#' (BacDive ID 24493) shipped with the package, so that examples work
+#' without network access. It includes AI-predicted traits.
+#'
+#' @source BacDive, <https://bacdive.dsmz.de>,
+#'     doi:10.13145/bacdive24493.20260601.11. Licensed under CC BY 4.0
+#'     (<https://creativecommons.org/licenses/by/4.0/>); see
+#'     `system.file("COPYRIGHTS", package = "bdiver")`.
 #'
 #' @return A `list`, as one element of the result of [bdFetch()].
 #'

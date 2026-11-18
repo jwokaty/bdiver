@@ -16,6 +16,8 @@ Description: Provides an interface to version 2 of the BacDive (the
     are excluded unless explicitly requested. Downloads can be cached with
     BiocFileCache so that they are reused across searches and exports.
 License: Artistic-2.0
+Copyright: See inst/COPYRIGHTS for the BacDive data included in the
+    package, which are licensed under CC BY 4.0.
 URL: https://github.com/jwokaty/bdiver
 BugReports: https://github.com/jwokaty/bdiver/issues
 Encoding: UTF-8

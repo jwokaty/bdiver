@@ -26,3 +26,13 @@
         return(NA_character_)
     paste(.bdClean(x), collapse = collapse)
 }
+
+## Wrappers around interactive() and utils::askYesNo(), so that tests can
+## simulate a user answering questions.
+.bdInteractive <- function() {
+    interactive()
+}
+
+.bdAsk <- function(question) {
+    utils::askYesNo(question)
+}

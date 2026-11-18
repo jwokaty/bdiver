@@ -59,6 +59,7 @@
 ## Perform a request and return the parsed JSON body. Objects are returned
 ## as named lists and arrays as unnamed lists.
 .bdGet <- function(url, query = list(), ...) {
+    .bdCheckTerms()
     resp <- httr2::req_perform(.bdRequest(url, query, ...))
     httr2::resp_body_json(resp, simplifyVector = FALSE)
 }

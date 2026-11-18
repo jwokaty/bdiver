@@ -22,7 +22,7 @@
 
 ## A newer BacDive release, or NULL. Checked in interactive sessions only.
 .bdStartupNewRelease <- function() {
-    if (!interactive())
+    if (!interactive() || !isTRUE(.bdTermsAccepted()))
         return(NULL)
     if (!length(.bdOutdatedReleases()))
         return(NULL)

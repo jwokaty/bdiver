@@ -1,0 +1,25 @@
+bibentry(
+    bibtype = "Manual",
+    title = paste("bdiver: Client for the BacDive Bacterial Diversity",
+        "Metadatabase API"),
+    author = person("A", "Wokaty"),
+    year = format(Sys.Date(), "%Y"),
+    note = paste("R package version", utils::packageVersion("bdiver")),
+    url = "https://github.com/jwokaty/bdiver",
+    textVersion = paste0("Wokaty A. bdiver: Client for the BacDive ",
+        "Bacterial Diversity Metadatabase API. R package version ",
+        utils::packageVersion("bdiver"), ".")
+)
+
+bibentry(
+    bibtype = "Article",
+    title = "BacDive in 2025: the core database for prokaryotic strain data",
+    author = c(person("I", "Schober"), person("others")),
+    journal = "Nucleic Acids Research",
+    year = "2025",
+    doi = "10.1093/nar/gkae959",
+    header = "Please also cite BacDive when using its data:",
+    textVersion = paste0("Schober I, et al. BacDive in 2025: the core ",
+        "database for prokaryotic strain data. Nucleic Acids Research ",
+        "(2025). doi:10.1093/nar/gkae959")
+)

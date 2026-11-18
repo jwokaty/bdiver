@@ -1,0 +1,28 @@
+bdiver includes data from BacDive, the Bacterial Diversity Metadatabase
+(https://bacdive.dsmz.de), provided by the Leibniz Institute DSMZ-German
+Collection of Microorganisms and Cell Cultures GmbH.
+
+BacDive data are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+The included BacDive data are:
+
+- inst/extdata/bacdive_24493.rds: the BacDive record of Phaeobacter
+  gallaeciensis DSM 26640 (BacDive ID 24493,
+  doi:10.13145/bacdive24493.20260601.11), unchanged except for conversion
+  from JSON to an R object. Created by inst/scripts/make-example-record.R.
+
+- tests/testthat/bacdive/: responses of the BacDive API recorded for the
+  package tests, unchanged. Created by
+  inst/scripts/record-test-fixtures.R.
+
+When using BacDive data, cite:
+Schober I, et al. BacDive in 2025: the core database for prokaryotic
+strain data.
+Nucleic Acids Research (2025). doi:10.1093/nar/gkae959
+
+BacDive's terms of use: https://bacdive.dsmz.de/about
+
+The bdiver code is licensed under the Artistic License 2.0 (see
+DESCRIPTION).

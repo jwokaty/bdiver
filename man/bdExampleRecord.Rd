@@ -3,6 +3,12 @@
 \name{bdExampleRecord}
 \alias{bdExampleRecord}
 \title{Example BacDive record}
+\source{
+BacDive, \url{https://bacdive.dsmz.de},
+doi:10.13145/bacdive24493.20260601.11. Licensed under CC BY 4.0
+(\url{https://creativecommons.org/licenses/by/4.0/}); see
+\code{system.file("COPYRIGHTS", package = "bdiver")}.
+}
 \usage{
 bdExampleRecord()
 }
@@ -11,8 +17,8 @@ A \code{list}, as one element of the result of \code{\link[=bdFetch]{bdFetch()}}
 }
 \description{
 Returns the BacDive record of \emph{Phaeobacter gallaeciensis} DSM 26640
-(BacDive ID 24493) shipped with the package, so that examples and tests
-work without network access. It was fetched with \code{predictions = TRUE}.
+(BacDive ID 24493) shipped with the package, so that examples work
+without network access. It includes AI-predicted traits.
 }
 \examples{
 record <- bdExampleRecord()
