@@ -40,7 +40,7 @@ test_that("a newer release is reported, but the cache is kept", {
     resetRelease()
     new <- fakeBacDive(1:200, release = "20261201.1")
     local_mocked_bindings(.bdFetchBatch = new$fetch)
-    expect_message(recs <- bdFetch(1:3), "new BacDive release is available")
+    expect_message(recs <- bdFetch(1:3), "new BacDive release .* is available")
     expect_length(new$requests, 1L)          # only the release lookup
     expect_identical(.bdRecordRelease(recs[["1"]]), "20260601.11")
     ## Told once per session.
@@ -58,15 +58,15 @@ test_that("the startup message describes the cache", {
     local_mocked_bindings(.bdFetchBatch = fakeBacDive(1:10)$fetch)
     bdFetch(1:3)
     msg <- .bdStartupMessage()
-    expect_match(msg, paste("^BacDive release 20260601.11, 3 records",
-        "available in the cache"))
-    expect_match(msg, paste0("Cache: ", .bdCacheDir()), fixed = TRUE)
-    expect_match(msg, "To clear it, run bdCacheClear().", fixed = TRUE)
-    expect_no_match(msg, "new BacDive release")
+    lines <- strsplit(msg, "\n")[[1]]
+    expect_identical(lines[1], "BacDive release 20260601.11")
+    expect_match(lines[2], "^3 records \\([0-9.]+ [kM]?B\\) in cache \\(")
+    expect_match(lines[2], paste0(basename(.bdCacheDir()), ")"), fixed = TRUE)
+    expect_length(lines, 2L)
     ## The same release as the cache: no notice.
     expect_no_match(.bdStartupMessage("20260601.11"), "new BacDive release")
     expect_match(.bdStartupMessage("20261201.1"),
-        "A new BacDive release is available: 20261201.1", fixed = TRUE)
+        "\nA new BacDive release 20261201.1 is available$")
 })
 
 test_that("without a cache, the startup message shows BacDive's release", {
@@ -152,4 +152,10 @@ test_that("a block keeps the oldest release it was downloaded in", {
     expect_identical(block$release, "20260601.11")
     expect_identical(.bdNewest(c("20251217.10", NA, "20260601.11")),
         "20260601.11")
+})
+
+test_that("paths in the home directory are shortened with ~", {
+    expect_identical(.bdShortPath(file.path(path.expand("~"), "a", "b")),
+        "~/a/b")
+    expect_identical(.bdShortPath("/elsewhere/cache"), "/elsewhere/cache")
 })

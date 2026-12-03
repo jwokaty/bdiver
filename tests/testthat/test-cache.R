@@ -77,8 +77,7 @@ test_that("the startup message reports the cache", {
     local_mocked_bindings(.bdFetchBatch = fakeBacDive(1)$fetch)
     expect_null(.bdStartupMessage())
     bdFetch(1)
-    expect_match(.bdStartupMessage(), "1 records available in the cache")
-    expect_match(.bdStartupMessage(), "Cache: ")
+    expect_match(.bdStartupMessage(), "\n1 records \\(.*\\) in cache \\(")
 })
 
 test_that("bdCacheInfo prints a description of the cache", {

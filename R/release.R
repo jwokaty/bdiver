@@ -108,9 +108,9 @@ bdRelease <- function(refresh = FALSE) {
         return(invisible(NULL))
     .bdState[["notified"]] <- TRUE
     if (length(.bdOutdatedReleases()))
-        message("A new BacDive release is available: ",
-            .bdState[["release"]], ". The cache keeps its records until you ",
-            "clear it with bdCacheClear().")
+        message("A new BacDive release ", .bdState[["release"]], " is ",
+            "available. The cache keeps its records until you clear it ",
+            "with bdCacheClear().")
     invisible(NULL)
 }
 
