@@ -152,6 +152,68 @@ S4Vectors::mcols(tbl)[1:4, ]
 S4Vectors::metadata(tbl)$release
 ```
 
+# Example: traits of taxa in a microbiome study
+
+Microbiome data in Bioconductor are usually stored in a
+`TreeSummarizedExperiment`, with one row per taxon. This example adds
+BacDive traits to the taxa of `GlobalPatterns`, a dataset from
+`r BiocStyle::Biocpkg("mia")` with 26 samples from 9 environments, such as
+human feces, skin, ocean water, and soil.
+
+First, the counts are combined by genus, and the 15 most abundant genera
+are kept:
+
+```{r workflow-data, eval = online, message = FALSE}
+library(mia)
+data("GlobalPatterns", package = "mia")
+tse <- agglomerateByRank(GlobalPatterns, rank = "Genus")
+tse <- tse[getTop(tse, top = 15, assay.type = "counts"), ]
+rowData(tse)$Genus
+```
+
+For each genus, bdiver downloads up to 20 of its strains from BacDive, and
+the most common Gram stain and oxygen tolerance among them are taken as the
+genus's traits. Genera that BacDive does not know get `NA`.
+
+```{r workflow-traits, eval = online}
+mostCommon <- function(x) {
+    x <- x[!is.na(x)]
+    if (!length(x))
+        return(NA_character_)
+    names(sort(table(x), decreasing = TRUE))[1]
+}
+
+genusTraits <- function(genus) {
+    ids <- head(bdSearchTaxon(genus), 20)
+    if (!length(ids))
+        return(c(gram_stain = NA_character_, oxygen_tolerance = NA_character_))
+    strains <- bdExtract(bdFetch(ids),
+        bdDefaultFields()[c("gram_stain", "oxygen_tolerance")])
+    c(gram_stain = mostCommon(strains$gram_stain),
+        oxygen_tolerance = mostCommon(strains$oxygen_tolerance))
+}
+
+traits <- t(vapply(rowData(tse)$Genus, genusTraits, character(2)))
+rowData(tse)$gram_stain <- traits[, "gram_stain"]
+rowData(tse)$oxygen_tolerance <- traits[, "oxygen_tolerance"]
+as.data.frame(rowData(tse)[, c("Genus", "gram_stain", "oxygen_tolerance")])
+```
+
+The traits can now be used like any other information about the taxa. For
+example, the share of strictly anaerobic genera (which cannot grow with
+oxygen), among those with a known oxygen tolerance, differs clearly between
+environments:
+
+```{r workflow-anaerobes, eval = online}
+tse <- transformAssay(tse, method = "relabundance")
+abundance <- assay(tse, "relabundance")
+known <- !is.na(rowData(tse)$oxygen_tolerance)
+anaerobic <- known & rowData(tse)$oxygen_tolerance %in%
+    c("anaerobe", "obligate anaerobe")
+share <- colSums(abundance[anaerobic, ]) / colSums(abundance[known, ])
+round(sort(tapply(share, tse$SampleType, mean)), 2)
+```
+
 # Export to a file
 
 `bdExport()` writes records to a file, one row per strain:

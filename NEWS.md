@@ -23,3 +23,8 @@
   `predictions` argument of `bdFetch()`, `bdExport()` and
   `bdDefaultFields()` defaults to it. Predictions remain off unless turned
   on.
+* `bdAvailable()` checks whether BacDive can be reached; examples that
+  download data only run when it can.
+* The vignette explains how bdiver relates to other BacDive packages and
+  shows a microbiome workflow with mia, adding BacDive traits to the taxa
+  of a `TreeSummarizedExperiment`.
