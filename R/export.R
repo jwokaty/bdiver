@@ -94,8 +94,9 @@
 #' Export BacDive to a delimited file
 #'
 #' `bdExport()` downloads strain records and writes them to a file, one row
-#' per strain. By default it exports all of BacDive with the columns used
-#' by bugphyzz; this makes about 2,000 requests and takes about an hour.
+#' per strain. By default it exports all of BacDive with the columns of
+#' [bdDefaultFields()]; this makes about 2,000 requests and takes about an
+#' hour.
 #'
 #' If an export is interrupted, run the same call again: it continues where
 #' it stopped. While an export runs, other R sessions cannot export to the
@@ -136,7 +137,7 @@
 #' read.csv(out)
 #'
 #' if (interactive()) {
-#'     ## All of BacDive, in the format used by bugphyzz
+#'     ## All of BacDive
 #'     bdExport("bacdive.csv")
 #' }
 #'

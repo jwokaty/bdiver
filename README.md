@@ -6,8 +6,7 @@
 
 bdiver is an R client for [BacDive](https://bacdive.dsmz.de/), the
 Bacterial Diversity Metadatabase. It finds strains, downloads their
-records, and turns them into tables or files, for example for
-[bugphyzz](https://github.com/waldronlab/bugphyzz).
+records, and turns them into tables or files.
 
 ## Installation
 

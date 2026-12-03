@@ -36,8 +36,7 @@ options(
 [BacDive](https://bacdive.dsmz.de/), the Bacterial Diversity Metadatabase,
 describes more than 100,000 bacterial and archaeal strains: their
 taxonomy, morphology, physiology, growth conditions, and more. bdiver lets
-you find strains, download their records, and turn them into tables, for
-example for [bugphyzz](https://bioconductor.org/packages/bugphyzz).
+you find strains, download their records, and turn them into tables.
 
 # Installation
 
@@ -97,7 +96,8 @@ record$General$description
 # Make a table
 
 `bdExtract()` turns records into a table with one row per strain. By
-default it has the columns used by bugphyzz:
+default it has a standard set of columns: identifiers, taxonomy, and
+traits such as Gram stain, oxygen tolerance, and growth temperature.
 
 ```{r default-table}
 tbl <- bdExtract(list(record))

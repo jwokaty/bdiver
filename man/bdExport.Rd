@@ -52,8 +52,9 @@ The path to \code{file}, invisibly.
 }
 \description{
 \code{bdExport()} downloads strain records and writes them to a file, one row
-per strain. By default it exports all of BacDive with the columns used
-by bugphyzz; this makes about 2,000 requests and takes about an hour.
+per strain. By default it exports all of BacDive with the columns of
+\code{\link[=bdDefaultFields]{bdDefaultFields()}}; this makes about 2,000 requests and takes about an
+hour.
 }
 \details{
 If an export is interrupted, run the same call again: it continues where
@@ -73,7 +74,7 @@ bdExport(out, fields, ids = 24493, overwrite = TRUE, cache = FALSE)
 read.csv(out)
 
 if (interactive()) {
-    ## All of BacDive, in the format used by bugphyzz
+    ## All of BacDive
     bdExport("bacdive.csv")
 }
 

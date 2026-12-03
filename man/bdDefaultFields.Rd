@@ -21,8 +21,9 @@ bdPredictionFields(traits = .bdPredictedTraits())
 A named \code{list} of columns.
 }
 \description{
-\code{bdDefaultFields()} returns the columns of the BacDive table used by
-bugphyzz. Change the list to add, drop, or rename columns. When BacDive
+\code{bdDefaultFields()} returns a standard set of columns: identifiers,
+taxonomy, and traits such as Gram stain, oxygen tolerance, and growth
+temperature. Change the list to add, drop, or rename columns. When BacDive
 has several values, columns keep the first one, except list-like columns
 (such as metabolite utilization), which keep all, separated by \code{";"}.
 }

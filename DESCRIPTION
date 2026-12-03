@@ -11,10 +11,10 @@ Description: Provides an interface to version 2 of the BacDive (the
     culture collection number, 16S rRNA gene accession, or genome
     assembly accession, and full strain records can be retrieved. Records
     can be flattened into tables using a user-defined field specification,
-    and the complete database can be exported to a delimited file, for
-    example to be used as a data source for bugphyzz. AI-predicted traits
-    are excluded unless explicitly requested. Downloads can be cached with
-    BiocFileCache so that they are reused across searches and exports.
+    and the complete database can be exported to a delimited file.
+    AI-predicted traits are excluded unless explicitly requested.
+    Downloads can be cached with BiocFileCache so that they are reused
+    across searches and exports.
 License: Artistic-2.0
 Copyright: See inst/COPYRIGHTS for the BacDive data included in the
     package, which are licensed under CC BY 4.0.

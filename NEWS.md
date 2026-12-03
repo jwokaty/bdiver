@@ -6,8 +6,7 @@
 * Fetch full strain records, with AI-predicted traits available on request.
 * Flatten records with user-defined field specifications.
 * Export all of BacDive, or selected strains, to a delimited file with
-  resumable downloads. The default columns match the BacDive table used by
-  bugphyzz.
+  resumable downloads.
 * `bdExtract()` returns an `S4Vectors::DataFrame` whose `mcols()` record
   the BacDive path of each column and whether it holds predicted values.
 * Optional download cache with BiocFileCache: `bdCacheEnable()`,

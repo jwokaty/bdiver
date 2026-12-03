@@ -8,7 +8,7 @@ test_that("bdField selects and collapses values", {
     expect_error(bdField(c("General", "NCBI tax id"))(record), "groups")
 })
 
-test_that("default fields reproduce the bugphyzz columns", {
+test_that("default fields give the expected columns", {
     tbl <- bdExtract(list(bdExampleRecord()))
     expect_identical(names(tbl), names(bdDefaultFields()))
     expect_identical(nrow(tbl), 1L)
