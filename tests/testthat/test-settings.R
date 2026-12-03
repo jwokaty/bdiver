@@ -67,5 +67,5 @@ test_that("the startup message says when predictions are on", {
     expect_null(.bdStartupMessage(interactive = FALSE))
     withr::local_options(bdiver.predictions = TRUE)
     expect_match(.bdStartupMessage(interactive = FALSE),
-        "includes AI-predicted traits")
+        "AI-predicted traits are included")
 })

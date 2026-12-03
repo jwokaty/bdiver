@@ -62,7 +62,7 @@ test_that("the cache choice is remembered", {
     expect_false(.bdUseCache())   # not interactive: no cache, no question
     expect_null(.bdCacheChoice())
     expect_null(.bdStartupMessage(interactive = FALSE))
-    expect_match(.bdStartupMessage(interactive = TRUE), "bdCacheEnable()",
+    expect_match(.bdStartupMessage(interactive = TRUE), "?bdCache",
         fixed = TRUE)
     expect_message(bdCacheEnable(), "Caching")
     expect_true(.bdUseCache())
@@ -77,9 +77,8 @@ test_that("the startup message reports the cache", {
     local_mocked_bindings(.bdFetchBatch = fakeBacDive(1)$fetch)
     expect_null(.bdStartupMessage())
     bdFetch(1)
-    expect_match(.bdStartupMessage(), "bdiver cache: ")
-    withr::local_options(bdiver.cache = FALSE)
-    expect_match(.bdStartupMessage(), "Caching is turned off")
+    expect_match(.bdStartupMessage(), "1 records available in the cache")
+    expect_match(.bdStartupMessage(), "Cache: ")
 })
 
 test_that("bdCacheInfo prints a description of the cache", {

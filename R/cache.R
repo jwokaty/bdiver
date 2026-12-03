@@ -304,9 +304,8 @@ bdCacheInfo <- function() {
     structure(info, class = "bdCacheInfo")
 }
 
-## A description of the cache, as printed by bdCacheInfo() and shown when
-## bdiver is loaded. `newRelease` is a newer BacDive release, or NULL.
-.bdDescribeCache <- function(info, newRelease = NULL) {
+## A description of the cache, as printed by bdCacheInfo().
+.bdDescribeCache <- function(info) {
     lines <- paste0("bdiver cache: ", info[["path"]])
     if (is.null(info[["created"]]))
         return(c(lines, "    The cache is empty."))
@@ -322,9 +321,6 @@ bdCacheInfo <- function() {
             format(info[["updated"]], "%Y-%m-%d"))
     lines <- c(lines, paste0("    ", contents), paste0("    ", dates))
 
-    if (!is.null(newRelease))
-        lines <- c(lines, paste0("    A newer BacDive release (", newRelease,
-            ") is available."))
     if (!info[["enabled"]])
         lines <- c(lines,
             "    Caching is turned off (see bdCacheEnable()).")

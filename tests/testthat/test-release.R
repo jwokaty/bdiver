@@ -40,7 +40,7 @@ test_that("a newer release is reported, but the cache is kept", {
     resetRelease()
     new <- fakeBacDive(1:200, release = "20261201.1")
     local_mocked_bindings(.bdFetchBatch = new$fetch)
-    expect_message(recs <- bdFetch(1:3), "newer BacDive release")
+    expect_message(recs <- bdFetch(1:3), "new BacDive release is available")
     expect_length(new$requests, 1L)          # only the release lookup
     expect_identical(.bdRecordRelease(recs[["1"]]), "20260601.11")
     ## Told once per session.
@@ -58,14 +58,22 @@ test_that("the startup message describes the cache", {
     local_mocked_bindings(.bdFetchBatch = fakeBacDive(1:10)$fetch)
     bdFetch(1:3)
     msg <- .bdStartupMessage()
-    expect_match(msg, .bdCacheDir(), fixed = TRUE)
-    expect_match(msg, "3 strains \\([0-9.]+ [kM]?B\\) from BacDive release")
-    expect_match(msg, "Created [0-9-]+; last updated [0-9-]+")
-    expect_match(msg, "bdCacheClear()", fixed = TRUE)
-    expect_match(msg, "?bdCache", fixed = TRUE)
-    expect_no_match(msg, "newer")
-    expect_match(.bdStartupMessage(newRelease = "20261201.1"),
-        "A newer BacDive release (20261201.1) is available", fixed = TRUE)
+    expect_match(msg, paste("^BacDive release 20260601.11, 3 records",
+        "available in the cache"))
+    expect_match(msg, paste0("Cache: ", .bdCacheDir()), fixed = TRUE)
+    expect_match(msg, "To clear it, run bdCacheClear().", fixed = TRUE)
+    expect_no_match(msg, "new BacDive release")
+    ## The same release as the cache: no notice.
+    expect_no_match(.bdStartupMessage("20260601.11"), "new BacDive release")
+    expect_match(.bdStartupMessage("20261201.1"),
+        "A new BacDive release is available: 20261201.1", fixed = TRUE)
+})
+
+test_that("without a cache, the startup message shows BacDive's release", {
+    localCache()
+    expect_null(.bdStartupMessage())
+    expect_identical(.bdStartupMessage("20260601.11"),
+        "BacDive release 20260601.11")
 })
 
 test_that("outdated releases are found, and skipped when offline", {

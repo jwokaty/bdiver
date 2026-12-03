@@ -15,10 +15,10 @@ already looked up in this R session? Defaults to \code{FALSE}.}
 BacDive cannot be reached.
 }
 \description{
-BacDive is updated in releases, and each record states the release it
-belongs to. \code{bdRelease()} asks BacDive for the current release. bdiver
-uses it to tell you when the cache holds records from an older release
-(see \link{bdCache}).
+BacDive publishes new releases of its data from time to time.
+\code{bdRelease()} asks BacDive for the current release. bdiver uses it to
+tell you when the cache holds records from an older release (see
+\link{bdCache}).
 }
 \examples{
 bdRelease()

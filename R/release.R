@@ -56,10 +56,10 @@
 
 #' Current BacDive release
 #'
-#' BacDive is updated in releases, and each record states the release it
-#' belongs to. `bdRelease()` asks BacDive for the current release. bdiver
-#' uses it to tell you when the cache holds records from an older release
-#' (see [bdCache]).
+#' BacDive publishes new releases of its data from time to time.
+#' `bdRelease()` asks BacDive for the current release. bdiver uses it to
+#' tell you when the cache holds records from an older release (see
+#' [bdCache]).
 #'
 #' @param refresh `logical(1)` Ask BacDive again, even if the release was
 #'     already looked up in this R session? Defaults to `FALSE`.
@@ -108,9 +108,9 @@ bdRelease <- function(refresh = FALSE) {
         return(invisible(NULL))
     .bdState[["notified"]] <- TRUE
     if (length(.bdOutdatedReleases()))
-        message("A newer BacDive release (", .bdState[["release"]], ") is ",
-            "available. The cache keeps its records until you clear it ",
-            "with bdCacheClear(); see ?bdCache.")
+        message("A new BacDive release is available: ",
+            .bdState[["release"]], ". The cache keeps its records until you ",
+            "clear it with bdCacheClear().")
     invisible(NULL)
 }
 
