@@ -64,9 +64,11 @@
 #' @seealso [bdExtract()] to turn records into a table.
 #'
 #' @examples
-#' records <- bdFetch(c(24493, 12), cache = FALSE)
-#' names(records)
-#' names(records[["24493"]])
+#' if (bdAvailable()) {
+#'     records <- bdFetch(c(24493, 12), cache = FALSE)
+#'     names(records)
+#'     names(records[["24493"]])
+#' }
 #'
 #' @export
 bdFetch <- function(ids, predictions = NULL, cache = NULL) {

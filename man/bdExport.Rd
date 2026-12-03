@@ -64,14 +64,17 @@ it is still running (this can happen on Windows), it stops and tells you
 how to remove the lock.
 }
 \examples{
-out <- tempfile(fileext = ".csv")
-bdExport(out, ids = c(24493, 23324), cache = FALSE)
-read.csv(out)[, 1:6]
+if (bdAvailable()) {
+    out <- tempfile(fileext = ".csv")
+    bdExport(out, ids = c(24493, 23324), cache = FALSE)
+    read.csv(out)[, 1:6]
 
-## Your own columns
-fields <- bdDefaultFields()[c("bacdive_id", "taxon_name", "gram_stain")]
-bdExport(out, fields, ids = 24493, overwrite = TRUE, cache = FALSE)
-read.csv(out)
+    ## Your own columns
+    fields <- bdDefaultFields()[c("bacdive_id", "taxon_name",
+        "gram_stain")]
+    bdExport(out, fields, ids = 24493, overwrite = TRUE, cache = FALSE)
+    read.csv(out)
+}
 
 if (interactive()) {
     ## All of BacDive

@@ -71,6 +71,24 @@
     httr2::resp_body_json(resp, simplifyVector = FALSE)
 }
 
+#' Check that BacDive can be reached
+#'
+#' `bdAvailable()` checks whether BacDive's web service answers, for example
+#' before running code that downloads data. Once BacDive has answered, it is
+#' not checked again in the R session.
+#'
+#' @return `TRUE` if BacDive can be reached, otherwise `FALSE`.
+#'
+#' @examples
+#' if (bdAvailable()) {
+#'     bdSearchCultureCollection("DSM 26640")
+#' }
+#'
+#' @export
+bdAvailable <- function() {
+    .bdReachable()
+}
+
 ## Whether BacDive can be reached, checked with a quick request. Once it
 ## succeeds, it is not checked again in the session.
 .bdReachable <- function() {

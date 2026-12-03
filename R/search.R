@@ -47,11 +47,13 @@
 #' @seealso [bdFetch()]
 #'
 #' @examples
-#' bdSearchTaxon("Phaeobacter", "gallaeciensis")
-#' bdSearchCultureCollection("DSM 26640")
-#' bdSearchCultureCollection(c("DSM 26640", "DSM 26646"))
-#' bdSearch16S("KC176239")
-#' bdSearchGenome("GCA_000511385")
+#' if (bdAvailable()) {
+#'     bdSearchTaxon("Phaeobacter", "gallaeciensis")
+#'     bdSearchCultureCollection("DSM 26640")
+#'     bdSearchCultureCollection(c("DSM 26640", "DSM 26646"))
+#'     bdSearch16S("KC176239")
+#'     bdSearchGenome("GCA_000511385")
+#' }
 #'
 #' @name bdSearch
 NULL

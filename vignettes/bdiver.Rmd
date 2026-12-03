@@ -16,11 +16,7 @@ vignette: >
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 ## Chunks that use the network run only when BacDive is reachable.
-online <- tryCatch({
-    httr2::req_perform(httr2::req_timeout(
-        httr2::request("https://api.bacdive.dsmz.de/v2/fetch/24493"), 20))
-    TRUE
-}, error = function(e) FALSE)
+online <- bdiver::bdAvailable()
 ## Use temporary settings, so building the vignette never changes the
 ## reader's own cache or settings.
 options(
@@ -34,9 +30,33 @@ options(
 # Introduction
 
 [BacDive](https://bacdive.dsmz.de/), the Bacterial Diversity Metadatabase,
-describes more than 100,000 bacterial and archaeal strains: their
-taxonomy, morphology, physiology, growth conditions, and more. bdiver lets
-you find strains, download their records, and turn them into tables.
+is the largest collection of standardized data on bacterial and archaeal
+strains. For more than 100,000 strains, it records their taxonomy,
+morphology, physiology, growth conditions, isolation source, and more, for
+example whether a strain is Gram-positive, needs oxygen, or forms spores.
+
+Microbiome studies analysed with Bioconductor, for example with
+`r BiocStyle::Biocpkg("mia")`, tell us *which* taxa are in a sample.
+BacDive can tell us *what those taxa are like*. bdiver connects the two: it
+finds strains in BacDive, downloads their records, and turns them into a
+`DataFrame` from `r BiocStyle::Biocpkg("S4Vectors")`, the table used
+throughout Bioconductor, so that traits can be added to the taxa of a
+`SummarizedExperiment` or `TreeSummarizedExperiment`. It also keeps
+downloads in a `r BiocStyle::Biocpkg("BiocFileCache")` cache, records the
+BacDive release of the data, and can export all of BacDive to a file.
+
+## Other packages for BacDive
+
+To our knowledge, bdiver is the only working R client for the current
+version of BacDive's web service (version 2, introduced in 2026), and the
+only one in Bioconductor:
+
+| Package | Language | Status |
+|---|---|---|
+| BacDive (R-Forge, by DSMZ) | R | Does not work with the current web service, according to BacDive's documentation |
+| [BacDiveR](https://github.com/TIBHannover/BacDiveR) | R | Deprecated; stopped working in 2021 |
+| [bacdive](https://github.com/JKoblitz/bacdive-api) (by DSMZ) | Python | Official client for the current web service |
+| [Bacdiving](https://github.com/mBiocoder/Bacdiving) | Python | Requires a BacDive account; adds visualizations |
 
 # Installation
 

@@ -21,6 +21,8 @@ tell you when the cache holds records from an older release (see
 \link{bdCache}).
 }
 \examples{
-bdRelease()
+if (bdAvailable()) {
+    bdRelease()
+}
 
 }

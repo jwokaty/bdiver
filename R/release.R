@@ -68,7 +68,9 @@
 #'     BacDive cannot be reached.
 #'
 #' @examples
-#' bdRelease()
+#' if (bdAvailable()) {
+#'     bdRelease()
+#' }
 #'
 #' @export
 bdRelease <- function(refresh = FALSE) {

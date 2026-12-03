@@ -2,6 +2,7 @@
 
 S3method(print,bdCacheInfo)
 S3method(print,bdSettings)
+export(bdAvailable)
 export(bdCacheClear)
 export(bdCacheDisable)
 export(bdCacheEnable)
