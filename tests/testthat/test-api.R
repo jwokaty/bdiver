@@ -1,3 +1,6 @@
+## Recorded responses stand in for BacDive, so it counts as reachable.
+local_mocked_bindings(.bdReachable = function() TRUE)
+
 ## These tests replay responses recorded from the BacDive API in
 ## tests/testthat/bacdive/. Delete that directory to record them again.
 

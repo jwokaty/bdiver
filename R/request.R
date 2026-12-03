@@ -58,10 +58,43 @@
 
 ## Perform a request and return the parsed JSON body. Objects are returned
 ## as named lists and arrays as unnamed lists.
-.bdGet <- function(url, query = list(), ...) {
+.bdGet <- function(url, query = list(),
+    timeout = getOption("bdiver.timeout", 300),
+    maxTries = getOption("bdiver.max_tries", 5L)) {
     .bdCheckTerms()
-    resp <- httr2::req_perform(.bdRequest(url, query, ...))
+    ## Quick requests (one try) skip the check, so they stay quick.
+    if (maxTries > 1L && !.bdReachable())
+        .bdOfflineError()
+    req <- .bdRequest(url, query, timeout = timeout, maxTries = maxTries)
+    resp <- tryCatch(httr2::req_perform(req),
+        httr2_failure = function(e) .bdOfflineError())
     httr2::resp_body_json(resp, simplifyVector = FALSE)
+}
+
+## Whether BacDive can be reached, checked with a quick request. Once it
+## succeeds, it is not checked again in the session.
+.bdReachable <- function() {
+    if (isTRUE(.bdState[["reachable"]]))
+        return(TRUE)
+    req <- httr2::request(.bdBaseUrl())
+    req <- httr2::req_user_agent(req, .bdUserAgent())
+    req <- httr2::req_timeout(req, 10)
+    req <- httr2::req_retry(req, max_tries = 2L, retry_on_failure = TRUE)
+    ## Any answer, even an error page, means BacDive is reachable.
+    req <- httr2::req_error(req, is_error = function(resp) FALSE)
+    reachable <- tryCatch({
+        httr2::req_perform(req)
+        TRUE
+    }, error = function(e) FALSE)
+    if (reachable)
+        .bdState[["reachable"]] <- TRUE
+    reachable
+}
+
+.bdOfflineError <- function() {
+    stop("cannot reach BacDive (", httr2::url_parse(.bdBaseUrl())$hostname,
+        "). Check your internet connection. Records already in the cache ",
+        "can still be used; see ?bdCache.", call. = FALSE)
 }
 
 ## Percent-encode one or more values for use in a URL path. Multiple values
